@@ -252,6 +252,12 @@ img, video { display: block; max-width: 100%; }
 .card .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: blink 2.4s infinite; }
 .card .live.dev::before { background: var(--orange); box-shadow: 0 0 10px rgba(232,97,26,.7); animation: none; }
 .sec-head.sub { margin-top: clamp(80px, 10vw, 140px); }
+/* an odd last card spans the row: picture left, words right */
+@media (min-width: 900px) {
+  .cards:not(.three) > .card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .cards:not(.three) > .card:last-child:nth-child(odd) .art { border-bottom: 0; border-right: 1px solid var(--line); height: 100%; }
+  .cards:not(.three) > .card:last-child:nth-child(odd) .body { justify-content: center; padding: clamp(28px, 3vw, 48px); }
+}
 .cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @keyframes blink { 50% { opacity: .35; } }
 .thesis { padding: clamp(110px, 14vw, 200px) 0; }
@@ -842,7 +848,7 @@ footer { padding: clamp(56px, 7vw, 96px) 0 0; color: var(--text-3); font-size: .
       </div>
     </div>
     <ol class="layers" aria-label="The five layers of USG Radius, top to bottom">
-      <li><button type="button" data-layer="0" aria-pressed="false"><b>01</b><span><strong>Products</strong>Chip design, space, Earth data, robotics, cybersecurity, energy, drones and boats, each built on the Radius SDK.</span></button></li>
+      <li><button type="button" data-layer="0" aria-pressed="false"><b>01</b><span><strong>Products</strong>Chip design, space, Earth data, robotics, cybersecurity, energy, health devices, drones and boats, each built on the Radius SDK.</span></button></li>
       <li><button type="button" data-layer="1" aria-pressed="false"><b>02</b><span><strong>People + AI agents</strong>Design agents, planners, inspectors and watchdogs that work alongside people.</span></button></li>
       <li><button type="button" data-layer="2" aria-pressed="false" class="or"><b>03</b><span><strong>USG Radius</strong>Every request is asked, checked by the guard, acted on, and written to a signed logbook.</span></button></li>
       <li><button type="button" data-layer="3" aria-pressed="false"><b>04</b><span><strong>Shared toolbox</strong>AI, memory, simulation, design tools and plug-in kits that every product shares.</span></button></li>
@@ -1000,6 +1006,20 @@ footer { padding: clamp(56px, 7vw, 96px) 0 0; color: var(--text-3); font-size: .
           <p class="q">See it. Fix it first. Prove it.</p>
           <p>A live digital twin of a warehouse that spots a blocked exit, a heat problem or a quota that can't be met before an inspector does, and keeps signed proof of every step taken.</p>
           <span class="go">floorehs.umanahsystems.com <i aria-hidden="true">↗</i></span>
+        </div>
+      </a>
+      <a class="card" href="https://probattio.umanahsystems.com" rel="noopener" data-rise>
+        <span class="live">Live</span>
+        <div class="art shot">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>probattio.umanahsystems.com</span></div>
+          <img src="img/probattio.webp" alt="The Probattio home page: renders of Ohnera's breath handheld, sport Mask and charging base beside the line “Build health devices that work together.”" loading="lazy" width="1200" height="750">
+        </div>
+        <div class="body">
+          <span class="k">Medical device studio and lab</span>
+          <h3>Probattio</h3>
+          <p class="q">Build health devices that work together.</p>
+          <p>Ohnera's engineers shape every device in Probattio, test each revision on simulated benches, and keep the design records a medical device needs, from the first sketch.</p>
+          <span class="go">probattio.umanahsystems.com <i aria-hidden="true">↗</i></span>
         </div>
       </a>
     </div>
