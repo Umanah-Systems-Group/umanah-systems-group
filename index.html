@@ -252,11 +252,11 @@ img, video { display: block; max-width: 100%; }
 .card .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: blink 2.4s infinite; }
 .card .live.dev::before { background: var(--orange); box-shadow: 0 0 10px rgba(232,97,26,.7); animation: none; }
 .sec-head.sub { margin-top: clamp(80px, 10vw, 140px); }
-/* an odd last card spans the row: picture left, words right */
+/* an odd last card (unless a .wide card came before it) or a .wide card spans the row: picture left, words right */
 @media (min-width: 900px) {
-  .cards:not(.three) > .card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  .cards:not(.three) > .card:last-child:nth-child(odd) .art { border-bottom: 0; border-right: 1px solid var(--line); height: 100%; }
-  .cards:not(.three) > .card:last-child:nth-child(odd) .body { justify-content: center; padding: clamp(28px, 3vw, 48px); }
+  .cards:not(.three) > .card:last-child:nth-child(odd):not(.wide ~ .card), .cards > .card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .cards:not(.three) > .card:last-child:nth-child(odd):not(.wide ~ .card) .art, .cards > .card.wide .art { border-bottom: 0; border-right: 1px solid var(--line); height: 100%; }
+  .cards:not(.three) > .card:last-child:nth-child(odd):not(.wide ~ .card) .body, .cards > .card.wide .body { justify-content: center; padding: clamp(28px, 3vw, 48px); }
 }
 .cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @keyframes blink { 50% { opacity: .35; } }
@@ -1008,7 +1008,7 @@ footer { padding: clamp(56px, 7vw, 96px) 0 0; color: var(--text-3); font-size: .
           <span class="go">floorehs.umanahsystems.com <i aria-hidden="true">↗</i></span>
         </div>
       </a>
-      <a class="card" href="https://probattio.umanahsystems.com" rel="noopener" data-rise>
+      <a class="card wide" href="https://probattio.umanahsystems.com" rel="noopener" data-rise>
         <span class="live">Live</span>
         <div class="art shot">
           <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>probattio.umanahsystems.com</span></div>
@@ -1020,6 +1020,34 @@ footer { padding: clamp(56px, 7vw, 96px) 0 0; color: var(--text-3); font-size: .
           <p class="q">Build health devices that work together.</p>
           <p>Ohnera's engineers shape every device in Probattio, test each revision on simulated benches, and keep the design records a medical device needs, from the first sketch.</p>
           <span class="go">probattio.umanahsystems.com <i aria-hidden="true">↗</i></span>
+        </div>
+      </a>
+      <a class="card" href="https://photton.umanahsystems.com" rel="noopener" data-rise>
+        <span class="live">Live</span>
+        <div class="art shot">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>photton.umanahsystems.com</span></div>
+          <img src="img/photton.webp" alt="The Photton home page: a black Photton terminal on its mount beside the line “Physics. Not math.”" loading="lazy" width="1200" height="750">
+        </div>
+        <div class="body">
+          <span class="k">Quantum-secure communications</span>
+          <h3>Photton</h3>
+          <p class="q">Physics. Not math.</p>
+          <p>Photton builds the terminals, the ground stations and its own satellites that make secret keys out of light. Anyone who listens in leaves a trace, and that key is thrown away.</p>
+          <span class="go">photton.umanahsystems.com <i aria-hidden="true">↗</i></span>
+        </div>
+      </a>
+      <a class="card" href="https://gemalux.umanahsystems.com" rel="noopener" data-rise>
+        <span class="live">Live</span>
+        <div class="art shot">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>gemalux.umanahsystems.com</span></div>
+          <img src="img/gemalux.webp" alt="The Gemalux home page: a satellite sending light to two Photton terminals on the ground beside the line “Two photons. One secret.”" loading="lazy" width="1200" height="750">
+        </div>
+        <div class="body">
+          <span class="k">Photton design studio</span>
+          <h3>Gemalux</h3>
+          <p class="q">Two photons. One secret.</p>
+          <p>Photton's engineers design the optics, the quantum link, the hardware and the circuits in one place, then run every design through a digital twin before anything is built.</p>
+          <span class="go">gemalux.umanahsystems.com <i aria-hidden="true">↗</i></span>
         </div>
       </a>
     </div>
