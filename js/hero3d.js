@@ -42,12 +42,12 @@ export function mountHero(host) {
   const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 400);
 
   // sunlight: hard, warm-white, from upper left behind; earthshine: soft blue from below
-  const sun = new THREE.DirectionalLight(0xfff4e6, 3.4); sun.position.set(-6, 5, 3); scene.add(sun);
+  const sun = new THREE.DirectionalLight(0xf6f6f6, 3.4); sun.position.set(-6, 5, 3); scene.add(sun);
   sun.castShadow = !light; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
   Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 30 });
-  const earthshine = new THREE.DirectionalLight(0x6f9bff, 0.9); earthshine.position.set(0, -6, 2); scene.add(earthshine);
-  const rim = new THREE.DirectionalLight(0xffa060, 1.4); rim.position.set(5, 1, -6); scene.add(rim);
-  scene.add(new THREE.AmbientLight(0x223044, 0.35));
+  const earthshine = new THREE.DirectionalLight(0xdbdbdb, 0.9); earthshine.position.set(0, -6, 2); scene.add(earthshine);
+  const rim = new THREE.DirectionalLight(0xeaeaea, 1.4); rim.position.set(5, 1, -6); scene.add(rim);
+  scene.add(new THREE.AmbientLight(0x2e2e2e, 0.35));
 
   /* Earth */
   const tl = new THREE.TextureLoader();

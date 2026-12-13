@@ -202,15 +202,15 @@ export function mountTwin(root) {
     for (let y = 0; y < H; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
     // the limit
     const ly = limY();
-    const lg = g.createLinearGradient(0, 0, 0, ly); lg.addColorStop(0, 'rgba(232,97,26,.16)'); lg.addColorStop(1, 'rgba(232,97,26,.03)');
+    const lg = g.createLinearGradient(0, 0, 0, ly); lg.addColorStop(0, 'rgba(255,255,255,.16)'); lg.addColorStop(1, 'rgba(255,255,255,.03)');
     g.fillStyle = lg; g.fillRect(0, 0, W, ly);
-    g.setLineDash([6, 6]); g.strokeStyle = 'rgba(232,97,26,.7)'; g.beginPath(); g.moveTo(0, ly); g.lineTo(W, ly); g.stroke(); g.setLineDash([]);
-    g.font = '500 11px "IBM Plex Mono", ui-monospace, monospace'; g.fillStyle = 'rgba(240,128,64,.9)'; g.fillText('LIMIT', 16, ly - 8);
+    g.setLineDash([6, 6]); g.strokeStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.moveTo(0, ly); g.lineTo(W, ly); g.stroke(); g.setLineDash([]);
+    g.font = '500 11px "IBM Plex Mono", ui-monospace, monospace'; g.fillStyle = 'rgba(239,239,239,.9)'; g.fillText('LIMIT', 16, ly - 8);
     // origin
     const ox = x0(), oy = midY();
     const pulse = (Math.sin(now / 300) + 1) / 2;
-    g.fillStyle = 'rgba(91,141,238,.15)'; g.beginPath(); g.arc(ox, oy, 16 + pulse * 6, 0, 7); g.fill();
-    g.fillStyle = '#5b8dee'; g.beginPath(); g.arc(ox, oy, 6, 0, 7); g.fill();
+    g.fillStyle = 'rgba(221,221,221,.15)'; g.beginPath(); g.arc(ox, oy, 16 + pulse * 6, 0, 7); g.fill();
+    g.fillStyle = '#dddddd'; g.beginPath(); g.arc(ox, oy, 6, 0, 7); g.fill();
     // paths
     const grow = Math.max(0, Math.min(1, (T - 1.2) / 3));
     const ease = 1 - Math.pow(1 - grow, 3);
@@ -225,14 +225,14 @@ export function mountTwin(root) {
         j ? g.lineTo(x, y) : g.moveTo(x, y);
       }
       const bad = crossed >= 0;
-      g.strokeStyle = bad ? 'rgba(240,128,64,.85)' : 'rgba(140,170,255,.55)'; g.lineWidth = bad ? 1.6 : 1.3;
-      if (T > 4.6 && bad) g.strokeStyle = 'rgba(240,128,64,.35)';
+      g.strokeStyle = bad ? 'rgba(239,239,239,.85)' : 'rgba(214,214,214,.55)'; g.lineWidth = bad ? 1.6 : 1.3;
+      if (T > 4.6 && bad) g.strokeStyle = 'rgba(239,239,239,.35)';
       g.stroke();
       const u = upto / n, hx = ox + (x1() - ox) * u, hy = yAt(p, u);
-      if (grow < 1) { g.fillStyle = bad ? '#f08040' : '#c9d6ff'; g.beginPath(); g.arc(hx, hy, 2.6, 0, 7); g.fill(); }
+      if (grow < 1) { g.fillStyle = bad ? '#efefef' : '#d7d7d7'; g.beginPath(); g.arc(hx, hy, 2.6, 0, 7); g.fill(); }
       if (bad && crossed <= upto) { // mark where it crosses
         const cu = crossed / n, cx = ox + (x1() - ox) * cu, cy = yAt(p, cu);
-        g.strokeStyle = '#f08040'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(cx - 5, cy - 5); g.lineTo(cx + 5, cy + 5); g.moveTo(cx + 5, cy - 5); g.lineTo(cx - 5, cy + 5); g.stroke();
+        g.strokeStyle = '#efefef'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(cx - 5, cy - 5); g.lineTo(cx + 5, cy + 5); g.moveTo(cx + 5, cy - 5); g.lineTo(cx - 5, cy + 5); g.stroke();
       }
       if (!bad && (!safe || Math.abs(p.end) < Math.abs(safe.end))) safe = p;
     });
@@ -240,16 +240,16 @@ export function mountTwin(root) {
     const gX = gx(), gY = midY();
     const on = T > 4.6, k = Math.max(0, Math.min(1, (T - 4.6) / 1.2));
     if (on && safe) {
-      g.strokeStyle = 'rgba(74,222,128,.9)'; g.lineWidth = 2.4; g.shadowColor = 'rgba(74,222,128,.8)'; g.shadowBlur = 12;
+      g.strokeStyle = 'rgba(234,234,234,.9)'; g.lineWidth = 2.4; g.shadowColor = 'rgba(234,234,234,.8)'; g.shadowBlur = 12;
       g.beginPath();
       for (let j = 0; j <= 60; j++) { const u = j / 60, x = ox + (x1() - ox) * u, y = yAt(safe, u); j ? g.lineTo(x, y) : g.moveTo(x, y); }
       const ex = x1(), ey = yAt(safe, 1);
       g.lineTo(ex + (gX - ex) * k, ey + (gY - ey) * k); g.stroke(); g.shadowBlur = 0;
     }
-    g.strokeStyle = on && k >= 1 ? 'rgba(74,222,128,.9)' : 'rgba(255,255,255,.3)'; g.lineWidth = 1.5;
+    g.strokeStyle = on && k >= 1 ? 'rgba(234,234,234,.9)' : 'rgba(255,255,255,.3)'; g.lineWidth = 1.5;
     g.beginPath(); g.roundRect(gX - 14, gY - 34, 28, 68, 8); g.stroke();
-    g.fillStyle = on && k >= 1 ? 'rgba(74,222,128,.18)' : 'rgba(255,255,255,.04)'; g.fill();
-    g.fillStyle = 'rgba(240,242,245,.75)'; g.textAlign = 'center'; g.font = '500 11px "IBM Plex Mono", ui-monospace, monospace';
+    g.fillStyle = on && k >= 1 ? 'rgba(234,234,234,.18)' : 'rgba(255,255,255,.04)'; g.fill();
+    g.fillStyle = 'rgba(242,242,242,.75)'; g.textAlign = 'center'; g.font = '500 11px "IBM Plex Mono", ui-monospace, monospace';
     if (W > 520) { g.fillText('PERMISSION', gX, gY + 54); g.fillText('CHECK', gX, gY + 68); }
     g.textAlign = 'left';
   }
@@ -272,7 +272,7 @@ export async function mountGlobe(host) {
   world.rotation.x = .38;
   const R = 1;
   // body
-  world.add(new THREE.Mesh(new THREE.SphereGeometry(R * .995, 96, 64), new THREE.MeshBasicMaterial({ color: 0x0b0e15 })));
+  world.add(new THREE.Mesh(new THREE.SphereGeometry(R * .995, 96, 64), new THREE.MeshBasicMaterial({ color: 0x0e0e0e })));
   // land points
   const raw = Uint8Array.from(atob(LAND), c => c.charCodeAt(0)), dv = new DataView(raw.buffer);
   const n = raw.length / 4, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
@@ -294,7 +294,7 @@ export async function mountGlobe(host) {
   // routes between places: orange arcs that draw themselves
   const places = [[6.5, 3.4], [-1.3, 36.8], [5.6, -0.2], [51.5, -0.1], [40.7, -74], [37.8, -122.4], [28.6, 77.2], [35.7, 139.7], [-33.9, 18.4], [25.2, 55.3], [1.35, 103.8], [-23.5, -46.6], [48.9, 2.35], [9.06, 7.49]];
   const arcs = [];
-  const arcMat = () => new THREE.LineBasicMaterial({ color: 0xf08040, transparent: true, opacity: .9 });
+  const arcMat = () => new THREE.LineBasicMaterial({ color: 0xefefef, transparent: true, opacity: .9 });
   function makeArc() {
     const a = places[Math.floor(Math.random() * places.length)]; let b = a; while (b === a) b = places[Math.floor(Math.random() * places.length)];
     const va = new THREE.Vector3(...ll(...a)), vb = new THREE.Vector3(...ll(...b)), pts = [];
@@ -312,7 +312,7 @@ export async function mountGlobe(host) {
     const g = new THREE.Group(); g.rotation.set(tilt, rot, 0); world.add(g);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(r, .0016, 6, 200), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .14 }));
     ring.rotation.x = Math.PI / 2; g.add(ring);
-    const s = new THREE.Mesh(new THREE.BoxGeometry(.028, .028, .028), new THREE.MeshBasicMaterial({ color: k === 1 ? 0xf08040 : 0xdfe6ff })); g.add(s);
+    const s = new THREE.Mesh(new THREE.BoxGeometry(.028, .028, .028), new THREE.MeshBasicMaterial({ color: k === 1 ? 0xefefef : 0xe7e7e7 })); g.add(s);
     sats.push({ s, r, sp: .25 + k * .08, ph: k * 2 });
   });
   function size() {
@@ -367,7 +367,7 @@ export function mountTogether(root) {
   ];
   const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
   const defs = el('defs', {}); const rg = el('radialGradient', { id: 'tgGlow' }, defs);
-  el('stop', { offset: 0, 'stop-color': '#e8611a', 'stop-opacity': .45 }, rg); el('stop', { offset: 1, 'stop-color': '#e8611a', 'stop-opacity': 0 }, rg);
+  el('stop', { offset: 0, 'stop-color': '#ffffff', 'stop-opacity': .45 }, rg); el('stop', { offset: 1, 'stop-color': '#ffffff', 'stop-opacity': 0 }, rg);
   const pos = {};
   nodes.forEach(([id], i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / nodes.length; pos[id] = [C + RAD * Math.cos(a), C + RAD * Math.sin(a)]; });
   el('circle', { class: 'ring', cx: C, cy: C, r: RAD });
