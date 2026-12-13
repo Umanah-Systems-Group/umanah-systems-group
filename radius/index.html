@@ -376,6 +376,10 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
 /* problems */
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
 .box { border: 1px solid var(--line-2); border-radius: var(--r); background: var(--card); padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 12px; }
+.proof5 { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 1.6vw, 22px); }
+.proof5 .box { text-align: center; align-items: center; flex: 0 1 calc((100% - 2 * clamp(14px, 1.6vw, 22px)) / 3); min-width: min(100%, 290px); }
+.proof5 .sim { font-size: .72rem; font-weight: 600; letter-spacing: .06em; padding: 5px 10px; border-radius: 999px; color: var(--orange-hi); background: var(--orange-dim); border: 1px solid rgba(232,97,26,.35); }
+.proof5 .box a { margin-top: auto; color: var(--text); font-size: var(--s-small); font-weight: 600; text-underline-offset: 4px; }
 .box .n { font-family: var(--display); color: var(--orange); font-size: .9rem; font-variant-numeric: tabular-nums; }
 .box h3 { font-size: clamp(1.3rem, 1.1rem + .6vw, 1.7rem); letter-spacing: -.02em; line-height: 1.12; }
 .box p { color: var(--text-2); font-size: var(--s-small); }
@@ -1461,6 +1465,23 @@ pre.code .k { color: var(--orange-hi); } pre.code .s { color: #9fd3a8; }
       <article class="box" data-rise><span class="n">01</span><h3>New design</h3><p>A company finishes a drawing of a part, a robot or a whole drone.</p><span class="bar"><i></i></span></article>
       <article class="box" data-rise><span class="n">02</span><h3>Pushed to the limit</h3><p>The copy is run through heat, load and wear, and any run that breaks a limit is flagged.</p><span class="bar"><i></i></span></article>
       <article class="box" data-rise><span class="n">03</span><h3>Then it gets built</h3><p>Only the design that passes goes to Crucible, and what was learned is shared with every company.</p><span class="bar"><i></i></span></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="proven" aria-labelledby="proof-h">
+  <div class="wrap">
+    <div class="center" data-rise>
+      <span class="tick">Tested on the twin</span>
+      <h2 id="proof-h">Five companies, pushed to the limit.</h2>
+      <p class="lede">These are simulation results, not flight or field results. Each one ran on a digital twin before anything was built, and each full report lives in that company's own app.</p>
+    </div>
+    <div class="proof5">
+      <article class="box" data-rise><span class="n">LoqSat</span><span class="sim">SIMULATED</span><h3>Every tracked object, for a week</h3><p>32,583 objects in orbit checked against each other over 7 days, in 19.5 minutes on one computer. A slow brute-force check agreed 177 of 177 times, and it caught 92 of 129 official collision warnings.</p><a href="https://app.loqsat.com/wiki?page=all-vs-all-screen-2026-12" rel="noopener">Read the full report</a></article>
+      <article class="box" data-rise><span class="n">Easley for Ibom Space</span><span class="sim">SIMULATED</span><h3>1.3 million cases in orbit</h3><p>800,000 Anya approaches to a satellite, 300,000 Unwana pointing cases and 200,000 Unwana heat cases, each run over 30 orbits.</p><a href="https://easley.umanahsystems.com/wiki?page=hardening-2026-12" rel="noopener">Read the full report</a></article>
+      <article class="box" data-rise><span class="n">Gemalux for Photton</span><span class="sim">SIMULATED</span><h3>A year of real weather</h3><p>12,500 station-years over real 2024 weather at 5 ground stations. The terminal makes key on 363 of 366 nights, about 1.6 Gbit a year. Spread in the hardware matters 10 times more than the weather.</p><a href="https://gemalux.umanahsystems.com/console#wiki?page=year-passes-2024" rel="noopener">Read the full report</a></article>
+      <article class="box" data-rise><span class="n">McCoy Studio for Lucent Robotics</span><span class="sim">SIMULATED</span><h3>1.55 billion poses and loads</h3><p>Every pose and load of the Aedis robot. One pod holds at least 77 kg anywhere it can reach. The first crane design failed, and the fixed version passes every case.</p><a href="https://mccoy-app.umanahsystems.com/wiki?page=aedis-stress-check" rel="noopener">Read the full report</a></article>
+      <article class="box" data-rise><span class="n">Pyelot</span><span class="sim">SIMULATED</span><h3>250 vehicles on one screen</h3><p>250 real autopilots flying at once on one Pyelot, about 2,260 simulated flight hours, with 6,586 faults injected. 99.6% were shown correctly, and 8 Pyelot bugs were found and fixed.</p><a href="https://pyelot.umanahsystems.com/app/wiki?page=fleet-stress-test" rel="noopener">Read the full report</a></article>
     </div>
   </div>
 </section>
