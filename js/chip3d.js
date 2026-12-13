@@ -37,21 +37,21 @@ export function mountChip(host, labels) {
   scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
   const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
   const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-3, 6, 4); scene.add(key);
-  const warm = new THREE.DirectionalLight(0xff8a40, 1.6); warm.position.set(5, 1, -3); scene.add(warm);
-  scene.add(new THREE.AmbientLight(0x30384a, 0.6));
+  const warm = new THREE.DirectionalLight(0xf2f2f2, 1.6); warm.position.set(5, 1, -3); scene.add(warm);
+  scene.add(new THREE.AmbientLight(0x383838, 0.6));
 
   const pivot = new THREE.Group(); scene.add(pivot);
   const layers = [];
   // request of light
-  const orb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 24, 16), new THREE.MeshBasicMaterial({ color: 0xff7a2a }));
-  const orbLight = new THREE.PointLight(0xff6a1a, 3, 2.2, 1.6); orb.add(orbLight); pivot.add(orb);
-  const haloTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,140,60,1)'); r.addColorStop(.3, 'rgba(232,97,26,.45)'); r.addColorStop(1, 'rgba(232,97,26,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); return t; })();
+  const orb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 24, 16), new THREE.MeshBasicMaterial({ color: 0xfbfbfb }));
+  const orbLight = new THREE.PointLight(0xffffff, 3, 2.2, 1.6); orb.add(orbLight); pivot.add(orb);
+  const haloTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(244,244,244,1)'); r.addColorStop(.3, 'rgba(255,255,255,.45)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); return t; })();
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); halo.scale.setScalar(0.6); orb.add(halo);
   // the beam the request travels along
-  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 1, 8), new THREE.MeshBasicMaterial({ color: 0xe8611a, transparent: true, opacity: 0.35 })); pivot.add(beam);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 1, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 })); pivot.add(beam);
   // highlight frame on the active layer
   const frameGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 0.001, 1));
-  const frame = new THREE.LineSegments(frameGeo, new THREE.LineBasicMaterial({ color: 0xe8611a, transparent: true, opacity: 0.9 })); pivot.add(frame);
+  const frame = new THREE.LineSegments(frameGeo, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 })); pivot.add(frame);
 
   loadModel('chip', g => {
     ORDER.forEach((name, i) => {

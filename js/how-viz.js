@@ -33,14 +33,14 @@ function bound(cv) {
     // boundary
     g.setLineDash([5, 5]); g.lineWidth = 1.4;
     const sides = [[bx, by, bx, by + bh], [bx + bw, by, bx + bw, by + bh], [bx, by, bx + bw, by], [bx, by + bh, bx + bw, by + bh]];
-    sides.forEach((s, k) => { hits[k] = Math.max(0, hits[k] - dt * 1.4); g.strokeStyle = `rgba(232,97,26,${.45 + hits[k] * .55})`; g.shadowColor = 'rgba(232,97,26,.9)'; g.shadowBlur = hits[k] * 16; g.beginPath(); g.moveTo(s[0], s[1]); g.lineTo(s[2], s[3]); g.stroke(); });
+    sides.forEach((s, k) => { hits[k] = Math.max(0, hits[k] - dt * 1.4); g.strokeStyle = `rgba(232,97,26,${.45 + hits[k] * .55})`; g.shadowColor = 'rgba(255,255,255,.9)'; g.shadowBlur = hits[k] * 16; g.beginPath(); g.moveTo(s[0], s[1]); g.lineTo(s[2], s[3]); g.stroke(); });
     g.setLineDash([]); g.shadowBlur = 0;
-    g.fillStyle = 'rgba(232,97,26,.05)'; g.fillRect(bx, by, bw, bh);
+    g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(bx, by, bw, bh);
     // trail
     for (let i = 1; i < trail.length; i++) { g.strokeStyle = `rgba(150,180,255,${i / trail.length * .7})`; g.lineWidth = 1.6; g.beginPath(); g.moveTo(...trail[i - 1]); g.lineTo(...trail[i]); g.stroke(); }
-    g.fillStyle = 'rgba(150,180,255,.25)'; g.beginPath(); g.arc(px, py, 10, 0, 7); g.fill();
-    g.fillStyle = '#dfe6ff'; g.beginPath(); g.arc(px, py, 4, 0, 7); g.fill();
-    g.font = '500 10px "IBM Plex Mono", ui-monospace, monospace'; g.fillStyle = 'rgba(240,128,64,.85)'; g.fillText('LIMIT', bx, by - 8);
+    g.fillStyle = 'rgba(215,215,215,.25)'; g.beginPath(); g.arc(px, py, 10, 0, 7); g.fill();
+    g.fillStyle = '#e7e7e7'; g.beginPath(); g.arc(px, py, 4, 0, 7); g.fill();
+    g.font = '500 10px "IBM Plex Mono", ui-monospace, monospace'; g.fillStyle = 'rgba(239,239,239,.85)'; g.fillText('LIMIT', bx, by - 8);
   }
   requestAnimationFrame(frame);
 }
@@ -60,12 +60,12 @@ function chain(cv) {
     blocks.forEach((b, i) => {
       const x = offset + i * (bw + gap), age = Math.min(1, (now - b.born) / 600), newest = i === blocks.length - 1;
       const yy = cy - (1 - age) * 30;
-      if (i > 0) { g.strokeStyle = 'rgba(232,97,26,.7)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x - gap, yy + bh / 2); g.lineTo(x, yy + bh / 2); g.stroke(); g.fillStyle = '#f08040'; g.beginPath(); g.arc(x - gap / 2, yy + bh / 2, 2.4, 0, 7); g.fill(); }
+      if (i > 0) { g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x - gap, yy + bh / 2); g.lineTo(x, yy + bh / 2); g.stroke(); g.fillStyle = '#efefef'; g.beginPath(); g.arc(x - gap / 2, yy + bh / 2, 2.4, 0, 7); g.fill(); }
       g.globalAlpha = age;
-      g.fillStyle = newest ? 'rgba(232,97,26,.14)' : 'rgba(255,255,255,.04)'; g.strokeStyle = newest ? 'rgba(232,97,26,.85)' : 'rgba(255,255,255,.18)';
+      g.fillStyle = newest ? 'rgba(255,255,255,.14)' : 'rgba(255,255,255,.04)'; g.strokeStyle = newest ? 'rgba(255,255,255,.85)' : 'rgba(255,255,255,.18)';
       g.lineWidth = 1.2; g.beginPath(); g.roundRect(x, yy, bw, bh, 10); g.fill(); g.stroke();
-      g.font = '600 12px "IBM Plex Mono", ui-monospace, monospace'; g.fillStyle = '#f0f2f5'; g.fillText(b.id, x + 12, yy + 24);
-      g.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace'; g.fillStyle = 'rgba(240,242,245,.55)'; g.fillText('seal ' + b.h, x + 12, yy + 45);
+      g.font = '600 12px "IBM Plex Mono", ui-monospace, monospace'; g.fillStyle = '#f2f2f2'; g.fillText(b.id, x + 12, yy + 24);
+      g.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace'; g.fillStyle = 'rgba(242,242,242,.55)'; g.fillText('seal ' + b.h, x + 12, yy + 45);
       g.globalAlpha = 1;
     });
   }

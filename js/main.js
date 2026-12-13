@@ -92,7 +92,7 @@
             a.style.color = '';
             a.style.background = '';
             if (a.getAttribute('href') === `#${id}`) {
-              a.style.color = '#f0f2f5';
+              a.style.color = '#f2f2f2';
             }
           });
         }
