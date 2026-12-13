@@ -2,6 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+<script>/* usg-theme */(function(){try{var t=localStorage.getItem('usg-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}})();</script>
+<style id="usg-theme">
+html[data-theme=light]{filter:invert(1);background:#000}
+html[data-theme=light] :is(img,video,.film,.keep-dark,a.tile,section.image-break,.card>.art):not(:is(.film,.keep-dark,a.tile,section.image-break,.card>.art) *){filter:invert(1)}
+.theme-tg{position:fixed;right:16px;bottom:16px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(10,10,10,.82);color:#f2f2f2;display:grid;place-items:center;cursor:pointer;padding:0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.theme-tg:hover{border-color:rgba(255,255,255,.6)}
+.theme-tg:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.theme-tg svg{width:20px;height:20px}
+.theme-tg .sun{display:none}
+html[data-theme=light] .theme-tg .sun{display:block}
+html[data-theme=light] .theme-tg .moon{display:none}
+@media print{.theme-tg{display:none}}
+</style>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary SEO -->
@@ -814,5 +828,8 @@ img { max-width: 100%; display: block; }
 })();
 </script>
 <script src="js/primescout.js"></script>
+<button class="theme-tg" type="button" aria-label="Switch to light mode" title="Light or dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+<script>(function(){var b=document.querySelector('.theme-tg'),h=document.documentElement;function s(){var l=h.getAttribute('data-theme')==='light';b.setAttribute('aria-label',l?'Switch to dark mode':'Switch to light mode');b.setAttribute('aria-pressed',l?'true':'false')}s();b.addEventListener('click',function(){var l=h.getAttribute('data-theme')!=='light';if(l)h.setAttribute('data-theme','light');else h.removeAttribute('data-theme');try{localStorage.setItem('usg-theme',l?'light':'dark')}catch(e){}s()})})();</script>
+
 </body>
 </html>
