@@ -6,9 +6,9 @@ import * as THREE from 'three';
 
 const S = 4, H = 2, TH = 0.22;            // slab size, half size, thickness
 const K = H / 178 * 0.98;                  // flat-drawing plane units -> world
-const OR = 0xffffff;
+const OR = 0xe8611a;
 
-function textCanvas(text, { size = 64, color = '#cecece', font = '500', mono = false, pad = 16, bg = null } = {}) {
+function textCanvas(text, { size = 64, color = '#c9ced8', font = '500', mono = false, pad = 16, bg = null } = {}) {
   const c = document.createElement('canvas'), g = c.getContext('2d');
   const f = `${font} ${size}px ${mono ? 'ui-monospace, SFMono-Regular, Menlo, monospace' : 'Inter Tight, Inter, system-ui, sans-serif'}`;
   g.font = f; const w = Math.ceil(g.measureText(text).width) + pad * 2;
@@ -27,7 +27,7 @@ function label(text, h = 0.17, opts = {}) {
   return s;
 }
 
-const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(232,232,232,1)'); r.addColorStop(.25, 'rgba(255,255,255,.6)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,170,110,1)'); r.addColorStop(.25, 'rgba(232,97,26,.6)'); r.addColorStop(1, 'rgba(232,97,26,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
 const glow = (s = 0.5, color = 0xffffff) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); m.scale.setScalar(s); return m; };
 
 export function mountPlatform3D(host) {
@@ -49,7 +49,7 @@ export function mountPlatform3D(host) {
 
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(20, 1, 0.1, 100);
-  scene.add(new THREE.HemisphereLight(0xbfbfbf, 0x161616, 1.6)); scene.add(new THREE.AmbientLight(0x484848, 1.2));
+  scene.add(new THREE.HemisphereLight(0xb4bfdc, 0x14161e, 1.6)); scene.add(new THREE.AmbientLight(0x40485e, 1.2));
   const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(-4, 8, 6); scene.add(key);
   const warm = new THREE.PointLight(OR, 6, 7, 1.5); scene.add(warm);
 
@@ -69,21 +69,21 @@ export function mountPlatform3D(host) {
 
   /* the five layers, top to bottom */
   const defs = [
-    { name: '→ Products', color: 0x2c2c2c, edge: 0xffffff },
-    { name: '→ People + AI agents', color: 0x282828, edge: 0xffffff },
-    { name: '→ USG Radius', color: 0x2d2d2d, edge: OR, radius: true },
-    { name: '→ Shared toolbox', color: 0x282828, edge: 0xffffff },
-    { name: '→ Machines + systems', color: 0x242424, edge: 0xffffff },
+    { name: '→ Products', color: 0x262c3c, edge: 0xffffff },
+    { name: '→ People + AI agents', color: 0x222838, edge: 0xffffff },
+    { name: '→ USG Radius', color: 0x4a2410, edge: OR, radius: true },
+    { name: '→ Shared toolbox', color: 0x222838, edge: 0xffffff },
+    { name: '→ Machines + systems', color: 0x1e2433, edge: 0xffffff },
   ];
   const layers = defs.map((d, i) => {
     const g = new THREE.Group();
     const geo = new THREE.BoxGeometry(S, TH, S);
-    const slab = new THREE.Mesh(geo, mat(d.color, d.radius ? { emissive: 0x202020, emissiveIntensity: .6 } : {}));
+    const slab = new THREE.Mesh(geo, mat(d.color, d.radius ? { emissive: 0x3a1806, emissiveIntensity: .6 } : {}));
     g.add(slab); g.add(edges(geo, d.edge, d.radius ? .8 : .2));
-    const grid = new THREE.GridHelper(S * .999, d.radius ? 10 : 12, d.radius ? 0xf6f6f6 : 0x424242, d.radius ? 0xfafafa : 0x333333);
+    const grid = new THREE.GridHelper(S * .999, d.radius ? 10 : 12, d.radius ? 0x8a4418 : 0x3a4256, d.radius ? 0x63300f : 0x2c3344);
     grid.position.y = TH / 2 + .002; grid.material.transparent = true; grid.material.opacity = .55; g.add(grid);
     // name on the front-left side face
-    const { tex, aspect } = textCanvas(d.name, { size: 60, mono: true, color: d.radius ? '#e7e7e7' : '#b0b0b0', pad: 26 });
+    const { tex, aspect } = textCanvas(d.name, { size: 60, mono: true, color: d.radius ? '#ffb27a' : '#aab0bd', pad: 26 });
     const ph = TH * .7, side = new THREE.Mesh(new THREE.PlaneGeometry(ph * aspect, ph), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
     side.position.set(-H + ph * aspect / 2 + .04, 0, H + .002); g.add(side);
     pivot.add(g); g.userData = { slab, i, side, edge: g.children[1] };
@@ -93,14 +93,14 @@ export function mountPlatform3D(host) {
 
   /* products (top) */
   const prodDefs = [['Chip design', -105, -110, .34], ['Space', 0, -125, .22], ['Earth data', 105, -105, .28], ['Robotics', -125, -10, .3], ['Cybersecurity', 120, 5, .18], ['Energy', -60, 100, .26], ['Drones + boats', 70, 110, .2]];
-  const hub = cube(L0, 0, 0, .34, .26, OR, { emissive: OR, emissiveIntensity: .7, edge: 0xe7e7e7, edgeOpacity: .7 });
-  tag(L0, 0, 0, TH / 2 + .34, 'Radius SDK', .13, { color: '#b0b0b0' });
-  const wireMat = new THREE.LineBasicMaterial({ color: 0xd4d4d4, transparent: true, opacity: .35 });
+  const hub = cube(L0, 0, 0, .34, .26, OR, { emissive: OR, emissiveIntensity: .7, edge: 0xffb27a, edgeOpacity: .7 });
+  tag(L0, 0, 0, TH / 2 + .34, 'Radius SDK', .13, { color: '#aab0bd' });
+  const wireMat = new THREE.LineBasicMaterial({ color: 0x8ea2ff, transparent: true, opacity: .35 });
   const paths = [];
   const prods = prodDefs.map(([n, x, y, h], i) => {
     const soon = false;
-    const m = cube(L0, x, y, .24, h, soon ? 0x303030 : 0x505050, soon ? { transparent: true, opacity: .35, edgeOpacity: .35 } : {});
-    tag(L0, x, y, TH / 2 + h + .05, n, .15, { color: soon ? '#909090' : '#e3e3e3' });
+    const m = cube(L0, x, y, .24, h, soon ? 0x2a3040 : 0x46506a, soon ? { transparent: true, opacity: .35, edgeOpacity: .35 } : {});
+    tag(L0, x, y, TH / 2 + h + .05, n, .15, { color: soon ? '#8a90a0' : '#dfe3ea' });
     const yy = TH / 2 + .01, [px, pz] = at(x, y);
     const pts = Math.abs(y) > Math.abs(x) ? [[px, pz], [px, 0], [0, 0]] : [[px, pz], [0, pz], [0, 0]];
     const v = pts.map(([a, b]) => new THREE.Vector3(a, yy, b));
@@ -108,47 +108,47 @@ export function mountPlatform3D(host) {
     paths.push(new THREE.CurvePath()); v.slice(1).forEach((p, k) => paths[i].add(new THREE.LineCurve3(v[k], p)));
     return m;
   });
-  const sparks = paths.map((p, i) => { const s = glow(.16, 0xd5d5d5); L0.add(s); s.userData = { p, o: i * .37 }; return s; });
+  const sparks = paths.map((p, i) => { const s = glow(.16, 0x9db0ff); L0.add(s); s.userData = { p, o: i * .37 }; return s; });
 
   /* people + AI agents */
   [['Design agent', 150, 60], ['Planner', 150, 0], ['Inspector', 150, -60], ['Watchdog', 150, -120]].forEach(([n, x, y]) => {
-    cube(L1, x, y, .26, .2, 0xb4b4b4, { edge: 0xd4d4d4, edgeOpacity: .5 });
-    tag(L1, x, y, TH / 2 + .26, n, .12, { color: '#a0a0a0' });
+    cube(L1, x, y, .26, .2, 0x47548a, { edge: 0x8ea2ff, edgeOpacity: .5 });
+    tag(L1, x, y, TH / 2 + .26, n, .12, { color: '#9aa0ae' });
   });
-  cube(L1, -40, 150, .5, .08, 0x222222); tag(L1, -40, 150, TH / 2 + .14, 'SDK + plug-in kits', .12, { color: '#a0a0a0' });
+  cube(L1, -40, 150, .5, .08, 0x1d2233); tag(L1, -40, 150, TH / 2 + .14, 'SDK + plug-in kits', .12, { color: '#9aa0ae' });
 
   /* USG Radius: Ask, Check, Act, Record, the guard and the logbook */
   const stageDefs = [['Ask', -130, 150], ['Check', -50, 150], ['Act', 30, 150], ['Record', 110, 150]];
-  const stageMat = () => mat(0x141414, { emissive: OR, emissiveIntensity: .05 });
+  const stageMat = () => mat(0x1a120d, { emissive: OR, emissiveIntensity: .05 });
   const stages = stageDefs.map(([n, x, y]) => {
     const [wx, wz] = at(x, y);
     const d = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .04, 40), stageMat()); d.position.set(wx, TH / 2 + .02, wz); L2.add(d);
     const r = new THREE.Mesh(new THREE.TorusGeometry(.17, .008, 8, 48), new THREE.MeshBasicMaterial({ color: OR, transparent: true, opacity: .7 })); r.rotation.x = Math.PI / 2; r.position.copy(d.position); L2.add(r);
-    tag(L2, x, y, TH / 2 + .08, n, .15, { color: '#f2f2f2', font: '600' });
+    tag(L2, x, y, TH / 2 + .08, n, .15, { color: '#f0f2f5', font: '600' });
     return d;
   });
   const track = new THREE.Line(new THREE.BufferGeometry().setFromPoints([at(-155, 150), at(150, 150), at(150, -140)].map(([a, b]) => new THREE.Vector3(a, TH / 2 + .01, b))), new THREE.LineDashedMaterial({ color: OR, dashSize: .05, gapSize: .07, transparent: true, opacity: .7 }));
   track.computeLineDistances(); L2.add(track);
-  const guard = cube(L2, 150, 40, .38, .42, OR, { emissive: OR, emissiveIntensity: .8, edge: 0xe7e7e7, edgeOpacity: .8 });
-  tag(L2, 150, 40, TH / 2 + .5, 'Guard', .14, { color: '#dcdcdc', font: '600' });
+  const guard = cube(L2, 150, 40, .38, .42, OR, { emissive: OR, emissiveIntensity: .8, edge: 0xffb27a, edgeOpacity: .8 });
+  tag(L2, 150, 40, TH / 2 + .5, 'Guard', .14, { color: '#ffd2b0', font: '600' });
   const guardHalo = glow(1.4, 0xffffff); guardHalo.position.copy(guard.position); L2.add(guardHalo);
   const logPages = [];
-  for (let k = 0; k < 5; k++) { const p = cube(L2, 150, -90, .44, .05, k === 4 ? OR : 0x2e2e2e, { edge: OR, edgeOpacity: .5, emissive: k === 4 ? OR : 0x000000, emissiveIntensity: .6 }); p.position.y += k * .07; logPages.push(p); }
+  for (let k = 0; k < 5; k++) { const p = cube(L2, 150, -90, .44, .05, k === 4 ? OR : 0x3a2a20, { edge: OR, edgeOpacity: .5, emissive: k === 4 ? OR : 0x000000, emissiveIntensity: .6 }); p.position.y += k * .07; logPages.push(p); }
   const newPage = logPages[4]; newPage.userData.y = newPage.position.y;
-  tag(L2, 150, -90, TH / 2 + .48, 'Logbook', .12, { color: '#a0a0a0' });
+  tag(L2, 150, -90, TH / 2 + .48, 'Logbook', .12, { color: '#9aa0ae' });
 
   /* shared toolbox */
   const tools = [['AI', 150, 70], ['Memory', 150, 20], ['Simulation', 150, -30], ['Design tools', 150, -80], ['Plug-in kits', 150, -130]].map(([n, x, y], k) => {
-    const m = cube(L3, x, y, .24, .16 + (k % 2) * .12, 0xb4b4b4, { edge: 0xd4d4d4, edgeOpacity: .5, emissive: OR, emissiveIntensity: 0 });
-    tag(L3, x, y, TH / 2 + .34, n, .12, { color: '#a0a0a0' });
+    const m = cube(L3, x, y, .24, .16 + (k % 2) * .12, 0x47548a, { edge: 0x8ea2ff, edgeOpacity: .5, emissive: OR, emissiveIntensity: 0 });
+    tag(L3, x, y, TH / 2 + .34, n, .12, { color: '#9aa0ae' });
     return m;
   });
 
   /* machines + systems */
   const machines = [['Satellites', 150, 40], ['Robots', 150, -50], ['Chip tools', 150, -135], ['Sensors', 60, 150], ['Power grids', -40, 150]].map(([n, x, y]) => {
-    const m = cube(L4, x, y, .22, .22, 0x505050, { emissive: OR, emissiveIntensity: 0 });
+    const m = cube(L4, x, y, .22, .22, 0x46506a, { emissive: OR, emissiveIntensity: 0 });
     const r = new THREE.Mesh(new THREE.RingGeometry(.2, .23, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .15, side: THREE.DoubleSide })); r.rotation.x = -Math.PI / 2; r.position.set(m.position.x, TH / 2 + .005, m.position.z); L4.add(r);
-    tag(L4, x, y, TH / 2 + .3, n, .13, { color: '#b0b0b0' });
+    tag(L4, x, y, TH / 2 + .3, n, .13, { color: '#aab0bd' });
     m.userData.ring = r;
     return m;
   });

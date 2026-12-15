@@ -367,7 +367,7 @@ export function mountTogether(root) {
   ];
   const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
   const defs = el('defs', {}); const rg = el('radialGradient', { id: 'tgGlow' }, defs);
-  el('stop', { offset: 0, 'stop-color': '#ffffff', 'stop-opacity': .45 }, rg); el('stop', { offset: 1, 'stop-color': '#ffffff', 'stop-opacity': 0 }, rg);
+  el('stop', { offset: 0, 'stop-color': '#e8611a', 'stop-opacity': .45 }, rg); el('stop', { offset: 1, 'stop-color': '#e8611a', 'stop-opacity': 0 }, rg);
   const pos = {};
   nodes.forEach(([id], i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / nodes.length; pos[id] = [C + RAD * Math.cos(a), C + RAD * Math.sin(a)]; });
   el('circle', { class: 'ring', cx: C, cy: C, r: RAD });
